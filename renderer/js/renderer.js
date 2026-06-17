@@ -9,7 +9,7 @@ function loadImage(e) {
   const file = e.target.files[0];
 
   if (!isFileImage(file)) {
-    console.log('Please select image');
+    alertError('Please select image');
     return;
   }
 
@@ -35,4 +35,31 @@ function isFileImage(file) {
   return file && acceptedImageTypes.includes(file['type']);
 }
 
+function alertError(message) {
+  window.electronAPI.toast({
+    text: message,
+    duration: 5000,
+    close: false,
+    style: {
+      background: 'red',
+      color: 'white',
+      textAlign: 'center',
+    },
+  });
+}
+
+function alertSuccess() {
+  window.electronAPI.toast({
+    text: message,
+    duration: 5000,
+    close: false,
+    style: {
+      background: 'green',
+      color: 'white',
+      textAlign: 'center',
+    },
+  });
+}
+
 img.addEventListener('change', loadImage);
+form.addEventListener('submit', sendImage);
